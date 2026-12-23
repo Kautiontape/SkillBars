@@ -1,4 +1,4 @@
-package-as: SkillBars
+package-as: DeadSimpleSkillbar
 
 manual-changelog:
   filename: CHANGELOG.md

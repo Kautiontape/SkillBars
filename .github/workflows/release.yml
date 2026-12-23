@@ -1,8 +1,8 @@
 # Push a tag (v1.2.0, v1.2.1, ...): the tests run, then the BigWigs packager builds
-# SkillBars-<tag>-forever.zip and a release.json and attaches both to a GitHub release.
+# DeadSimpleSkillbar-<tag>-forever.zip and a release.json and attaches both to a GitHub release.
 # WowUp finds the addon's Forever build through either one.
 #
-# The same zip also goes to each site that has both an ID in SkillBars.toc
+# The same zip also goes to each site that has both an ID in DeadSimpleSkillbar.toc
 # (X-Curse-Project-ID, X-Wago-ID, X-WoWI-ID) and a token below. A site missing
 # either one is skipped. The tokens are Kautiontape organization secrets.
 name: Package and release

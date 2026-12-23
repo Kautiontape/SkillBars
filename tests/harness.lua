@@ -1,4 +1,4 @@
--- Stubbed WoW API tests for SkillBars.lua under lua5.1, run from the addon's folder:
+-- Stubbed WoW API tests for DeadSimpleSkillbar.lua under lua5.1, run from the addon's folder:
 --   lua5.1 tests/harness.lua
 -- This checks the addon's own logic, not that the game's API behaves as stubbed.
 local failures, checks = 0, 0
@@ -95,9 +95,9 @@ list = {
     Skill(173, "Daggers", 80, 85, 6),
     Skill(98, "Common", 300, 300, 10),
 }
-assert(loadfile("SkillBars.lua"))("SkillBars", {})
+assert(loadfile("DeadSimpleSkillbar.lua"))("DeadSimpleSkillbar", {})
 local events = made[1]
-SlashCmdList.SKILLBARS("")                          -- before login: nothing, and no error
+SlashCmdList.SKILLBAR("")                          -- before login: nothing, and no error
 check("no menu before login", menu, nil)
 events.scripts.OnEvent(events, "PLAYER_LOGIN")
 local bar = made[2]
@@ -116,7 +116,7 @@ check("skills offered", table.concat(labels, ","),
 Item(menu, "Skill", "Lockpicking").click()
 check("lockpicking text", bar.text, "Lockpicking  43 / 85")
 check("lockpicking fill", bar.percent, 43 / 85)
-check("saved skill", SkillBarsDB.bars[1].skill, 633)
+check("saved skill", DeadSimpleSkillbarDB.bars[1].skill, 633)
 check("picked radio on", Item(menu, "Skill", "Lockpicking").selected(), true)
 check("other radio off", Item(menu, "Skill", "Blacksmithing").selected(), false)
 
@@ -156,14 +156,14 @@ bar.scripts.OnDragStart(bar)
 check("drag starts", bar.moving, true)
 bar.x, bar.y = -200, 90
 bar.scripts.OnDragStop(bar)
-check("saved x", SkillBarsDB.bars[1].x, -200)
-check("saved y", SkillBarsDB.bars[1].y, 90)
+check("saved x", DeadSimpleSkillbarDB.bars[1].x, -200)
+check("saved y", DeadSimpleSkillbarDB.bars[1].y, 90)
 Item(menu, "Size", "Huge").click()
 local cx, cy = bar:GetCenter()
 check("center x kept when scaled", cx * bar.scale - 960, -200)
 check("center y kept when scaled", cy * bar.scale - 540, 90)
 bar.scripts.OnDragStart(bar); bar.x = bar.x + 10; bar.scripts.OnDragStop(bar)
-check("scaled drag saves in screen units", SkillBarsDB.bars[1].x, -180)
+check("scaled drag saves in screen units", DeadSimpleSkillbarDB.bars[1].x, -180)
 Item(menu, "Lock bars in place").click()
 bar.scripts.OnDragStart(bar)
 check("locked bars don't drag", bar.moving, false)
@@ -174,16 +174,16 @@ check("locked bars still open the menu", Item(menu, "Lock bars in place").select
 Item(menu, "Add another bar").click()
 local second = made[3]
 check("second bar copies the look", second.fillType, 2)
-check("second bar is lower", SkillBarsDB.bars[2].y, 90 - 64)
+check("second bar is lower", DeadSimpleSkillbarDB.bars[2].y, 90 - 64)
 check("second bar has no skill", second.text, "Right-click to pick a skill")
 second.scripts.OnMouseUp(second, "RightButton")
 Item(menu, "Skill", "Blacksmithing").click()
 check("second bar's skill", second.text, "Blacksmithing  143 / 150")
 check("first bar untouched", bar.text, "Lockpicking  85 / 85")
-SlashCmdList.SKILLBARS("")
+SlashCmdList.SKILLBAR("")
 check("slash lists both", (Item(menu, "Lockpicking") and Item(menu, "Blacksmithing")) ~= nil, true)
 Item(menu, "Lockpicking", "Remove this bar").click()
-check("one left", #SkillBarsDB.bars, 1)
+check("one left", #DeadSimpleSkillbarDB.bars, 1)
 check("remaining bar moves up", bar.text, "Blacksmithing  143 / 150")
 check("spare frame hidden", second.shown, false)
 
@@ -192,14 +192,14 @@ byID[164] = nil
 events.scripts.OnEvent(events, "SKILL_LINES_CHANGED"); RunTimers()
 check("unlearned", bar.text, "Blacksmithing  not learned")
 check("unlearned is empty", bar.percent, 0)
-SlashCmdList.SKILLBARS(" Reset ")
+SlashCmdList.SKILLBAR(" Reset ")
 check("reset centers", bar.x, 0)
-check("reset unlocks", SkillBarsDB.locked, nil)
+check("reset unlocks", DeadSimpleSkillbarDB.locked, nil)
 Item(menu, "Blacksmithing")
-SlashCmdList.SKILLBARS("")
+SlashCmdList.SKILLBAR("")
 Item(menu, "Blacksmithing", "Remove this bar").click()
 check("all removed", bar.shown, false)
-SkillBars_OnAddonCompartmentClick()
+DeadSimpleSkillbar_OnAddonCompartmentClick()
 Item(menu, "Add another bar").click()
 check("can add from none", bar.shown, true)
 byID, list = {}, {}
@@ -207,9 +207,9 @@ bar.scripts.OnMouseUp(bar, "RightButton")
 check("no skills yet", Item(menu, "Skill").items[1].text, "No skills learned yet")
 
 made = {}
-SkillBarsDB = { bars = { { skill = 633, name = "Lockpicking", x = 5, y = 6, scale = 2, color = "gone" } } }
+DeadSimpleSkillbarDB = { bars = { { skill = 633, name = "Lockpicking", x = 5, y = 6, scale = 2, color = "gone" } } }
 byID[633] = Skill(633, "Lockpicking", 50, 90, 7)
-assert(loadfile("SkillBars.lua"))("SkillBars", {})
+assert(loadfile("DeadSimpleSkillbar.lua"))("DeadSimpleSkillbar", {})
 made[1].scripts.OnEvent(made[1], "PLAYER_LOGIN")
 check("saved bar comes back", made[2].text, "Lockpicking  50 / 90")
 check("saved place", made[2].x, 2.5)

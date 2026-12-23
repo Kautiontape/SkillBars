@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------
---  SkillBars: movable bars that fill as a skill goes up. WoW Forever only.
+--  DeadSimpleSkillbar: movable bars that fill as a skill goes up. WoW Forever only.
 --
 --  Each bar follows one skill line, read by its ID (C_SkillInfo). Blizzard's
 --  Skills window leaves out class skills such as Lockpicking, and a collapsed
@@ -168,7 +168,7 @@ local function CreateBar(index)
     frame:SetScript("OnEnter", function(self)
         if db.locked then return end
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
-        GameTooltip:SetText("Skill Bars")
+        GameTooltip:SetText("Dead Simple Skillbar")
         GameTooltip:AddLine("Drag to move", 1, 1, 1)
         GameTooltip:AddLine("Right-click for options", 1, 1, 1)
         GameTooltip:Show()
@@ -259,10 +259,10 @@ local function AddBarOptions(menu, index)
     end)
 end
 
--- On a bar: that bar's options. From /skillbars: every bar's, each in a submenu.
+-- On a bar: that bar's options. From /skillbar: every bar's, each in a submenu.
 function OpenMenu(owner, index)
     MenuUtil.CreateContextMenu(owner, function(_, menu)
-        menu:CreateTitle("Skill Bars")
+        menu:CreateTitle("Dead Simple Skillbar")
         if index then
             AddBarOptions(menu, index)
         else
@@ -278,13 +278,13 @@ function OpenMenu(owner, index)
     end)
 end
 
-function SkillBars_OnAddonCompartmentClick()
+function DeadSimpleSkillbar_OnAddonCompartmentClick()
     if db then OpenMenu(UIParent) end
 end
 
-SLASH_SKILLBARS1 = "/skillbars"
-SLASH_SKILLBARS2 = "/skillbar"
-SlashCmdList.SKILLBARS = function(msg)
+SLASH_SKILLBAR1 = "/skillbar"
+SLASH_SKILLBAR2 = "/skillbars"
+SlashCmdList.SKILLBAR = function(msg)
     if not db then return end
     if msg:lower():match("^%s*reset%s*$") then
         -- Bars lost off-screen or behind something: stack them in the middle again.
@@ -308,8 +308,8 @@ local queued = false
 events:RegisterEvent("PLAYER_LOGIN")
 events:SetScript("OnEvent", function(self, event)
     if event == "PLAYER_LOGIN" then
-        SkillBarsDB = SkillBarsDB or { bars = { {} } }
-        db = SkillBarsDB
+        DeadSimpleSkillbarDB = DeadSimpleSkillbarDB or { bars = { {} } }
+        db = DeadSimpleSkillbarDB
         db.bars = db.bars or {}
         Rebuild()
         self:RegisterEvent("PLAYER_ENTERING_WORLD")
